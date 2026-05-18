@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "async-llm-client"
+version = "1.0.0"
+description = "Production-grade async HTTP client for LLM APIs — supports OpenAI, Anthropic, Google Gemini, and custom providers."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Harshit", email = "harshit@example.com"},
+]
+keywords = ["llm", "async", "openai", "anthropic", "gemini", "ai", "http-client"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Framework :: AsyncIO",
+    "Typing :: Typed",
+]
+dependencies = [
+    "aiohttp>=3.9,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "aioresponses>=0.7",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/harshit234/async-llm-client"
+Repository = "https://github.com/harshit234/async-llm-client"
+Issues = "https://github.com/harshit234/async-llm-client/issues"
+
+[tool.setuptools.packages.find]
+include = ["llm_client*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
